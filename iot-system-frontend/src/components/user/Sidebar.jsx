@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
   FaBars,
@@ -7,12 +7,14 @@ import {
   FaSignOutAlt,
   FaTimes,
   FaUser,
+  FaRegLightbulb,
 } from "react-icons/fa";
 import { MdDashboard } from "react-icons/md";
 import { useTranslation } from "react-i18next";
 import { LogoutAccount } from "../../api/common/authApi";
 import "../../css/user/Layout.css";
 import { ConfirmDialog } from "../common/ConfirmDialog";
+import { Portal } from "../common/Portal";
 
 const MENU_ITEMS = [
   {
@@ -40,9 +42,19 @@ const MENU_ITEMS = [
 export function Sidebar({ collapsed, setCollapsed, unreadCount = 0 }) {
   const [_error, setError] = useState("");
   const [showLogoutDialog, setShowLogoutDialog] = useState(false);
+  const [showSensorInfo, setShowSensorInfo] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
   const { t } = useTranslation("user_sidebar");
+
+  useEffect(() => {
+    if (!showSensorInfo) return undefined;
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setShowSensorInfo(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [showSensorInfo]);
 
   const isActive = (path) => location.pathname === path;
 
@@ -68,6 +80,62 @@ export function Sidebar({ collapsed, setCollapsed, unreadCount = 0 }) {
         onCancel={() => setShowLogoutDialog(false)}
         onConfirm={LogoutAction}
       />
+      {showSensorInfo && (
+        <Portal>
+          <div
+            className="sensor-info-backdrop"
+            onMouseDown={() => setShowSensorInfo(false)}
+          >
+            <section
+              className="sensor-info-dialog"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="sensor-info-title"
+              onMouseDown={(event) => event.stopPropagation()}
+            >
+              <button
+                type="button"
+                className="sensor-info-close"
+                aria-label={t("sensor_info_close")}
+                onClick={() => setShowSensorInfo(false)}
+              >
+                <FaTimes />
+              </button>
+              <div className="sensor-info-eyebrow">{t("sensor_info_eyebrow")}</div>
+              <h2 id="sensor-info-title">{t("sensor_info_title")}</h2>
+              <p className="sensor-info-intro">{t("sensor_info_intro")}</p>
+
+              <div className="sensor-info-section">
+                <h3>{t("sensor_info_temperature_title")}</h3>
+                <p>{t("sensor_info_temperature_description")}</p>
+                <ul>
+                  <li>{t("sensor_info_temperature_normal")}</li>
+                  <li>{t("sensor_info_temperature_alert")}</li>
+                </ul>
+              </div>
+
+              <div className="sensor-info-section">
+                <h3>{t("sensor_info_humidity_title")}</h3>
+                <p>{t("sensor_info_humidity_description")}</p>
+                <ul>
+                  <li>{t("sensor_info_humidity_low")}</li>
+                  <li>{t("sensor_info_humidity_comfort")}</li>
+                  <li>{t("sensor_info_humidity_high")}</li>
+                </ul>
+              </div>
+
+              <p className="sensor-info-note">{t("sensor_info_note")}</p>
+              <button
+                type="button"
+                className="sensor-info-done"
+                onClick={() => setShowSensorInfo(false)}
+              >
+                {t("sensor_info_done")}
+              </button>
+            </section>
+          </div>
+        </Portal>
+      )}
       <button
         type="button"
         className={`mobile-sidebar-backdrop ${collapsed ? "" : "is-open"}`}
@@ -133,6 +201,16 @@ export function Sidebar({ collapsed, setCollapsed, unreadCount = 0 }) {
               {!collapsed && <span>{t(item.key)}</span>}
             </button>
           ))}
+          {!collapsed && (
+            <button
+              type="button"
+              className="user-sidebar-sensor-info"
+              onClick={() => setShowSensorInfo(true)}
+            >
+              <FaRegLightbulb size={13} aria-hidden="true" />
+              <span>{t("sensor_info_link")}</span>
+            </button>
+          )}
         </nav>
 
         <div className="user-sidebar-footer">

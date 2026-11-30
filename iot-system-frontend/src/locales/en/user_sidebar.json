@@ -13,5 +13,21 @@
   "logout_confirm_title": "Confirm logout",
   "logout_confirm_message": "Are you sure you want to log out?",
   "logout_cancel": "Cancel",
-  "logout_confirm": "Log out"
+  "logout_confirm": "Log out",
+  "sensor_info_link": "Understand sensor readings",
+  "sensor_info_eyebrow": "READING THE SENSOR",
+  "sensor_info_title": "What do temperature and humidity mean?",
+  "sensor_info_intro": "The device uses a DHT11 sensor and sends temperature (°C) and relative humidity (%RH). Here is how to read the alert levels configured in the device:",
+  "sensor_info_temperature_title": "Temperature",
+  "sensor_info_temperature_description": "The °C value is the air temperature where the sensor is placed.",
+  "sensor_info_temperature_normal": "Below 35°C: the device's temperature alert threshold has not been reached.",
+  "sensor_info_temperature_alert": "35°C or higher: the device flags high temperature; check the surrounding environment.",
+  "sensor_info_humidity_title": "Relative humidity (%RH)",
+  "sensor_info_humidity_description": "For example, 55%RH means the air is at 55% relative humidity at its current temperature; it is not 55 degrees. Firmware flags low humidity at ≤30% and high humidity at ≥70%.",
+  "sensor_info_humidity_low": "30% or lower: low by this device's alert threshold; the air may feel dry.",
+  "sensor_info_humidity_comfort": "Above 30% and below 70%: neither device alert threshold has been reached. For indoor context, the EPA recommends keeping humidity below 60%, ideally around 30–50% if possible.",
+  "sensor_info_humidity_high": "70% or higher: high by this device's alert threshold; check for stuffiness or condensation.",
+  "sensor_info_note": "The 35°C, 30%, and 70% values are firmware alert thresholds, not health boundaries for everyone. DHT11 resolution is 1°C/1%RH and its specified accuracy is about ±2°C/±5%RH, so treat readings as estimates.",
+  "sensor_info_done": "Got it",
+  "sensor_info_close": "Close guide"
 }
