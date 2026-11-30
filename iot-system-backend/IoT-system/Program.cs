@@ -1,7 +1,6 @@
 ﻿using IoT_system.Configurations.jwt;
 using IoT_system.Configurations.midleware;
 using IoT_system.Configurations.mqtt;
-using IoT_system.DTOS.Mail;
 using IoT_system.Hubs;
 using IoT_system.Models;
 using IoT_system.Profiles;
@@ -56,7 +55,13 @@ builder.Services.AddScoped<DashboardAdminServices, DashboardAdminServicesImpl>()
 builder.Services.AddScoped<NotificationServices, NotificationServicesImpl>();
 //builder.Services.AddScoped<TokenService, TokenServiceImpl>();
 
-builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("EmailSettings"));
+builder.Services.AddHttpClient<MailjetEmailSender>(client =>
+{
+    client.Timeout = TimeSpan.FromSeconds(15);
+}).ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler
+{
+    PooledConnectionLifetime = TimeSpan.FromMinutes(5)
+});
 builder.Services.AddSingleton<MailQueueService, MailQueueServiceImpl>();
 builder.Services.AddSingleton<MailSenderService, MailSenderServiceImpl>();
 builder.Services.AddHostedService<MailWorker>();
