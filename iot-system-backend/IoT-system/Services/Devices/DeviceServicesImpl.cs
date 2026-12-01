@@ -54,7 +54,7 @@ namespace IoT_system.Services.Devices
                 .Where(d =>
                     d.LastSeenAt != null &&
                     d.LastSeenAt >= limitTime &&
-                    !d.Accounts.Any(a => a.Id == userId)) // phủ đinh lại kiểu nếu user có rồi thì sẽ true => false muc đích để lọc và hiển thị ra thiết bị chưa được liên kết với tài khoản 
+                    !d.Accounts.Any(a => a.Id == userId)) // phủ đinh lại kiểu nếu user có rồi thì sẽ true => false muc đích để lọc và hiển thị ra thiết bị chưa được liên kết với tài khoản
                 .Select(d => new PendingDeviceDto
                 {
                     Id = d.Id,

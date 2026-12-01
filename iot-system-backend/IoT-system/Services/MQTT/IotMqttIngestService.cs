@@ -309,13 +309,10 @@ namespace IoT_system.Services.Mqtt
             lastSeenAt.HasValue &&
             lastSeenAt.Value >= now.AddSeconds(-DeviceOnlineWindowSeconds);
 
-        private Task NotifyDeviceStatus(string mac) => Task.WhenAll(
+        private Task NotifyDeviceStatus(string mac) =>
             hubContext.Clients.Group(NotificationHub.AdminGroup).SendAsync(
                 "ReceiveDeviceStatus",
-                new { MacAddress = mac }),
-            hubContext.Clients.All.SendAsync(
-                "ReceivePendingDeviceStatus",
-                new { MacAddress = mac }));
+                new { MacAddress = mac });
 
         private async Task<(List<string> activeKinds, Dictionary<string, int> counts, List<string> countedKinds)> UpdateIncidents(
     DatabaseContext db,

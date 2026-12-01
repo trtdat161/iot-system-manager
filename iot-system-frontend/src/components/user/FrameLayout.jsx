@@ -14,7 +14,6 @@ import { UserGetMe } from "../../api/user/accountApi";
 import { GetConnectedDevice } from "../../api/user/connectDevice";
 import { UserGetHistory } from "../../api/user/notification";
 import { useDeviceSignalR } from "../../hooks/useDeviceSignalR";
-import { usePendingDeviceCount } from "../../hooks/usePendingDeviceCount";
 
 const NOTIFICATION_PAGE_SIZE = 100;
 
@@ -29,8 +28,6 @@ export function FrameLayoutUser() {
   const location = useLocation();
   const { t } = useTranslation("user_frame_layout");
   const connection = useDeviceSignalR(deviceMac);
-  const { pendingDeviceCount, refreshPendingDeviceCount } =
-    usePendingDeviceCount();
 
   const breadcrumbs = [
     {
@@ -184,7 +181,6 @@ export function FrameLayoutUser() {
         collapsed={collapsed}
         setCollapsed={setCollapsed}
         unreadCount={unreadCount}
-        pendingDeviceCount={pendingDeviceCount}
       />
 
       <div
@@ -274,7 +270,6 @@ export function FrameLayoutUser() {
                   context={{
                     connection,
                     onNotificationRead: handleNotificationRead,
-                    onPendingDevicesChanged: refreshPendingDeviceCount,
                   }}
                 />
               </div>
