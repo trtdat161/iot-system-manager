@@ -39,7 +39,12 @@ const MENU_ITEMS = [
   },
 ];
 
-export function Sidebar({ collapsed, setCollapsed, unreadCount = 0 }) {
+export function Sidebar({
+  collapsed,
+  setCollapsed,
+  unreadCount = 0,
+  pendingDeviceCount = 0,
+}) {
   const [_error, setError] = useState("");
   const [showLogoutDialog, setShowLogoutDialog] = useState(false);
   const [showSensorInfo, setShowSensorInfo] = useState(false);
@@ -197,6 +202,12 @@ export function Sidebar({ collapsed, setCollapsed, unreadCount = 0 }) {
                     {unreadCount > 99 ? "99+" : unreadCount}
                   </span>
                 )}
+                {item.key === "waiting_for_connection" &&
+                  pendingDeviceCount > 0 && (
+                    <span className="notification-count-badge">
+                      {pendingDeviceCount > 99 ? "99+" : pendingDeviceCount}
+                    </span>
+                  )}
               </span>
               {!collapsed && <span>{t(item.key)}</span>}
             </button>

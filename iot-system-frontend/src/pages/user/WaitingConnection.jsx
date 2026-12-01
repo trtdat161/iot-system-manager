@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useOutletContext } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { FaMicrochip, FaPlug, FaSyncAlt } from "react-icons/fa";
 import "../../css/user/WaitingConnection.css";
@@ -10,6 +11,7 @@ import {
 
 export function WaitingConnection() {
   const { t } = useTranslation("user_dashboard");
+  const { onPendingDevicesChanged } = useOutletContext() ?? {};
   const [errorConnect, setErrorConnect] = useState("");
   const [connectionSuccess, setConnectionSuccess] = useState("");
   const [errorFetch, setErrorFetch] = useState("");
@@ -23,7 +25,9 @@ export function WaitingConnection() {
     setErrorFetch("");
     try {
       const response = await DeviceDepending();
-      setPendingDevices(Array.isArray(response.data) ? response.data : []);
+      const devices = Array.isArray(response.data) ? response.data : [];
+      setPendingDevices(devices);
+      onPendingDevicesChanged?.(devices);
     } catch (err) {
       console.error("Failed to load pending devices:", err);
       setPendingDevices([]);

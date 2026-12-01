@@ -192,7 +192,7 @@ namespace IoT_system.Services.Mqtt
             {
                 if (!IsDeviceOnline(existingDevice?.LastSeenAt, now))
                 {
-                    await NotifyAdminsDeviceStatus(mac);
+                    await NotifyDeviceStatus(mac);
                 }
 
                 return;
@@ -218,7 +218,7 @@ namespace IoT_system.Services.Mqtt
                 return;
             }
 
-            await NotifyAdminsDeviceStatus(mac);
+            await NotifyDeviceStatus(mac);
         }
 
         private async Task HandleSensorData(DatabaseContext db, string topic, string payload)
@@ -301,7 +301,7 @@ namespace IoT_system.Services.Mqtt
 
             if (wasOffline)
             {
-                await NotifyAdminsDeviceStatus(mac);
+                await NotifyDeviceStatus(mac);
             }
         }
 
@@ -309,10 +309,13 @@ namespace IoT_system.Services.Mqtt
             lastSeenAt.HasValue &&
             lastSeenAt.Value >= now.AddSeconds(-DeviceOnlineWindowSeconds);
 
-        private Task NotifyAdminsDeviceStatus(string mac) =>
+        private Task NotifyDeviceStatus(string mac) => Task.WhenAll(
             hubContext.Clients.Group(NotificationHub.AdminGroup).SendAsync(
                 "ReceiveDeviceStatus",
-                new { MacAddress = mac });
+                new { MacAddress = mac }),
+            hubContext.Clients.All.SendAsync(
+                "ReceivePendingDeviceStatus",
+                new { MacAddress = mac }));
 
         private async Task<(List<string> activeKinds, Dictionary<string, int> counts, List<string> countedKinds)> UpdateIncidents(
     DatabaseContext db,
